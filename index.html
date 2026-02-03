@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Landing Page</title>
+    <link rel="stylesheet" href="style/style.css">
+    
+</head>
+<body>
+<!--<nav class="navbar">
+    <div class="nav-logo">MyBrand</div>
+    <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>-->
+<nav class="navbar">
+    <div class="nav-logo">MyBrand</div>
+    
+    <div class="menu-toggle" id="mobile-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+    <header>
+        <h1>Hi, I'm [Your Name]</h1>
+        <p class="subtitle">Designer, Developer, & Creative Thinker.</p>
+        <a href="#about" class="btn">Learn More</a>
+    </header>
+
+    <div class="container" id="about">
+        <section>
+            <h2>About Me</h2>
+            <p>Welcome to my corner of the web! I specialize in building digital experiences that are clean, functional, and user-centric.</p>
+        </section>
+
+        <hr>
+
+        <section>
+             <section id="portfolio">
+    <h2>My Work</h2>
+    <div class="portfolio-grid">
+        <div class="portfolio-item">
+            <img src="" alt="Project 1">
+            <div class="portfolio-details">
+                <h3>Web Design Project</h3>
+                <p>A modern e-commerce interface built with React.</p>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <img src="" alt="Project 2">
+            <div class="portfolio-details">
+                <h3>Branding Identity</h3>
+                <p>Logo and color palette for a tech startup.</p>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <img src="" alt="Project 3">
+            <div class="portfolio-details">
+                <h3>Mobile App UI</h3>
+                <p>Interactive prototype for a fitness tracking app.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<hr>
+       <section id="contact">
+    <h2>Let's Connect</h2>
+    <p>I'm always open to new projects and collaborations.</p>
+    
+    <div class="contact-container">
+        <!--<form id="contact-form">
+            <div class="form-group">
+                <input type="text" id="name" name="name" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+                <input type="email" id="email" name="email" placeholder="Your Email" required>
+            </div>
+            <div class="form-group">
+                <textarea id="message" name="message" rows="5" placeholder="Your Message" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-submit">Send Message</button>
+        </form>-->
+
+<form action="https://api.web3forms.com/submit" method="POST" id="contact-form">
+
+    <input type="hidden" name="redirect" value="https://glittering-salmiakki-5e379b.netlify.app/thanks.html">
+
+    <input type="hidden" name="access_key" value="61e4d981-830b-4be4-ad43-63b99144d9b3">
+
+    <div class="form-group">
+        <input type="text" name="name" placeholder="Your Name" required>
+    </div>
+    <div class="form-group">
+        <input type="email" name="email" placeholder="Your Email" required>
+    </div>
+    <div class="form-group">
+        <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+    </div>
+
+    <input type="hidden" name="redirect" value="https://glittering-salmiakki-5e379b.netlify.app/thanks.html">
+
+    <button type="submit" class="btn btn-submit">Send Message</button>
+</form>
+        <div id="form-status"></div>
+    </div>
+</section>
+
+        <footer>
+            &copy; 2026 [Your Name]. Built with curiosity.
+        </footer>
+    </div>
+
+
+<script>
+    const menu = document.querySelector('#mobile-menu');
+    const menuLinks = document.querySelector('.nav-links');
+
+    menu.addEventListener('click', function() {
+        menuLinks.classList.toggle('active');
+        
+        // Optional: Animate the hamburger into an 'X'
+        menu.classList.toggle('is-active'); 
+    });
+
+    // Close menu when a link is clicked
+    document.querySelectorAll('.nav-links a').forEach(n => n.addEventListener('click', () => {
+        menuLinks.classList.remove('active');
+    }));
+
+const contactForm = document.getElementById('contact-form');
+const formStatus = document.getElementById('form-status');
+
+contactForm.addEventListener('submit', function(e) {
+    e.preventDefault(); // Prevents page reload
+
+    // Basic Validation Check
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+
+    if (name && email) {
+        formStatus.style.color = "green";
+        formStatus.textContent = "Thanks, " + name + "! Your message has been 'sent' (this is a demo).";
+        contactForm.reset(); // Clears the form
+    } else {
+        formStatus.style.color = "red";
+        formStatus.textContent = "Please fill out all fields correctly.";
+    }
+});
+</script>
+
+</body>
+</html>
